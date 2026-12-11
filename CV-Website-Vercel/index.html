@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Naufal Adinata — CV Website</title>
+<meta name="claude:search" content="Website CV pribadi interaktif bertema papan PCB 3D untuk mahasiswa teknik elektro. Scroll untuk bergerak maju di atas rangkaian, melihat profil, proyek kampus yang bisa digeser, proyek lain, pengalaman (internship & organisasi), pendidikan, dan kontak. Mirip portofolio 3D Three.js.">
+<meta name="theme-color" content="#0f5a43">
+<meta property="og:title" content="Naufal Adinata — CV Website">
+<meta property="og:description" content="Mahasiswa D4 Teknik Telekomunikasi Politeknik Negeri Semarang.">
+<meta property="og:image" content="assets/img01.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230f5a43%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2715%27 fill=%27white%27 text-anchor=%27middle%27%3ENA%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="CV website Naufal Adinata — mahasiswa D4 Teknik Telekomunikasi Politeknik Negeri Semarang.">
+<style>
+:root{--a:#0f5a43;--a2:#e6f0eb;--ink:#14231d;--mut:#4d5f57;--line:#d8e3dd;--card:#ffffff;--bg:#0b3d2e}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);height:700vh;-webkit-font-smoothing:antialiased}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;font-size:13px}
+nav b{background:var(--card);color:var(--a);padding:7px 14px;border-radius:99px;box-shadow:0 2px 10px rgba(0,0,0,.12);letter-spacing:.02em}
+nav div{position:relative;display:flex;gap:2px;background:var(--card);padding:4px;border-radius:99px;overflow-x:auto;max-width:70vw;scrollbar-width:none;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+nav div::-webkit-scrollbar{display:none}
+nav a{padding:6px 12px;border-radius:99px;color:var(--mut);text-decoration:none;white-space:nowrap;cursor:pointer;font-weight:500;transition:background .2s,color .2s}
+nav a.on{background:var(--a);color:#fff}
+.sec{position:fixed;z-index:4;left:5vw;top:calc(50% + 24px);width:min(520px,90vw);max-height:calc(100dvh - 110px);overflow:auto;overscroll-behavior:contain;transform:translateY(-46%);background:var(--card);border-radius:16px;padding:30px 26px 26px;box-shadow:inset 0 4px 0 var(--a),0 18px 44px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;scrollbar-width:thin;scrollbar-color:#c7d6ce transparent}
+.sec::-webkit-scrollbar{width:6px}.sec::-webkit-scrollbar-track{background:transparent;margin:16px 0}.sec::-webkit-scrollbar-thumb{background:#c7d6ce;border-radius:99px}.sec::-webkit-scrollbar-button{display:none;height:0}
+.sec.on{opacity:1;pointer-events:auto;transform:translateY(-50%)}
+.sec.r{left:auto;right:5vw}
+h1{font-size:clamp(28px,4.5vw,40px);margin:0 0 6px;line-height:1.1;letter-spacing:-.01em}
+h2{margin:0 0 14px;font-size:22px;color:var(--a)}
+h3{margin:0 0 4px;font-size:17px}
+p{line-height:1.6;color:var(--mut);margin:8px 0}
+ul{color:var(--mut);padding-left:20px;line-height:1.6}
+.tag{display:inline-block;font-size:12px;font-weight:500;background:var(--a2);color:var(--a);padding:4px 10px;border-radius:6px;margin:4px 4px 0 0}
+.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;align-items:flex-start;transition:height .35s}
+.sl::-webkit-scrollbar{display:none}
+.it{flex:0 0 100%;scroll-snap-align:start;border-radius:12px;padding:14px;border:1px solid var(--line)}
+.it img{display:block;max-width:100%;border:1px solid var(--line);max-height:min(420px,48vh);width:auto;height:auto;margin:0 auto 10px;border-radius:8px}
+.row{margin:12px 0;padding-left:12px;border-left:3px solid var(--a)}
+.row small{color:var(--mut)}
+a.l{color:var(--a);font-weight:600}
+.xp{padding:14px 0 18px;border-bottom:1px solid var(--line)}.xp:last-child{border-bottom:0;padding-bottom:0}.xp+.xp{padding-top:18px}
+.kind{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--a);margin-bottom:4px}
+.xp h3{font-size:18px;margin:0}.role{margin:2px 0 6px;font-weight:600;color:var(--ink)}.xp ul{margin:6px 0 12px}
+.xp .it img{max-height:min(300px,38vh)!important;width:auto!important;object-fit:contain}
+.cap{margin:0;text-align:center;font-size:13px}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}.phead h2{margin:0}
+.dl{background:var(--a);color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:9px 16px;border-radius:99px;white-space:nowrap}.dl:hover{filter:brightness(1.15)}
+.cvimg{display:block;margin-top:10px;border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.08)}.cvimg img{display:block;width:100%;height:auto}
+.ct{display:grid;gap:10px;margin-top:14px}.ct a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;word-break:break-word;transition:border-color .2s,background .2s}.ct a:hover{border-color:var(--a);background:var(--a2)}.ct span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--a)}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--a);margin:16px 0 4px}
+.row{color:var(--mut)}.row b{color:var(--ink)}.cert{margin:4px 0 0}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px}.dots i{width:7px;height:7px;border-radius:99px;background:var(--line);cursor:pointer;transition:width .25s,background .25s}.dots i.on{width:20px;background:var(--a)}
+button{background:var(--a);color:#fff;border:0;border-radius:99px;padding:8px 16px;cursor:pointer;font-size:14px}
+#hint{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));right:20px;z-index:5;color:#fff;font-size:13px;background:rgba(0,0,0,.4);padding:6px 12px;border-radius:99px;transition:opacity .3s}
+.sec.home{left:50%;right:auto;display:flex;align-items:center;gap:28px;width:min(880px,92vw);padding:28px 28px 28px 34px;box-shadow:inset 6px 0 0 var(--a),0 18px 44px rgba(0,0,0,.28);transform:translate(-50%,-46%)}
+.sec.home.on{transform:translate(-50%,-50%)}
+.dp{flex:0 0 32%;width:32%;height:auto;max-height:58vh;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(0,0,0,.18))}
+.bio{flex:1;min-width:0}
+.jur{color:var(--a);font-weight:600;font-size:16px;margin:0 0 6px}
+@media(max-width:700px){
+body{height:auto}
+nav{justify-content:center;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 10px}
+nav b,#hint{display:none}
+nav div{width:100%;max-width:480px;justify-content:space-between;font-size:13px}
+nav a{padding:8px 10px}
+@media(max-width:400px){nav div{font-size:12px;gap:0}nav a{padding:7px 7px}}
+#app{position:relative;z-index:4;padding:72px 12px calc(24px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto}
+.sec,.sec.r,.sec.home{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;max-height:none;overflow:visible;opacity:1;pointer-events:auto;transform:none;margin:0 0 34vh;padding:20px 18px;border-radius:14px;scroll-margin-top:68px;padding-top:24px;box-shadow:inset 0 4px 0 var(--a),0 10px 30px rgba(0,0,0,.22)}
+.sec:last-child{margin-bottom:12px}
+.sec.on,.sec.home.on{transform:none}
+.sec.home{flex-direction:column;gap:6px;text-align:center;margin-top:22vh}
+.dp{flex:none;width:auto;max-width:62%;height:auto;max-height:30vh}
+h1{font-size:26px}h2{font-size:20px}h3{font-size:16px}p,ul{font-size:14.5px}.jur{font-size:14px}
+.it{padding:10px}.it img{max-height:none;width:100%}
+.dots i{width:9px;height:9px}.dots i.on{width:22px}
+}
+@media(prefers-reduced-motion:reduce){.sec,.sl{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<nav><b id="brand">CV Website</b><div id="menu"></div></nav>
+<div id="app"></div>
+<div id="hint">↓ scroll untuk maju</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ====== ISI DATA ANDA DI SINI (tandai: GANTI) ====== */
+const CV={
+ nama:"Naufal Adinata",            // GANTI
+ foto:"assets/img01.webp", // foto profil (latar transparan + garis putih)
+ jurusan:"Teknik Elektro D4 Teknik Telekomunikasi",
+ tagline:"Mahasiswa Teknik Elektro — membangun sistem cerdas dari rangkaian hingga jaringan.",
+ tags:["Elektronika","IoT","Jaringan Telekomunikasi","Embedded"],
+ about:"Saya tertarik pada elektronika, IoT, dan jaringan. Tujuan karier: menjadi engineer yang menjembatani hardware dan software.", // GANTI
+ kampus:[ // proyek kampus (bisa digeser)
+  {t:"Garden Irrigation Automation",d:"Sistem otomatisasi penyiraman tanaman kebun.",img:"assets/img02.webp",tech:["IoT","Otomasi"]},
+  {t:"Current Monitoring",d:"Alat pemantau arus listrik dengan tampilan pada layar OLED dan aplikasi di ponsel.",img:"assets/img03.webp",tech:["IoT","OLED","Monitoring"]},
+  {t:"Staff Attendance with ESP-CAM",d:"Alat presensi staf menggunakan kamera ESP-CAM.",img:"assets/img04.webp",tech:["ESP32-CAM","Embedded"]},
+  {t:"Fiber Optic Splicing & Loss Measurement",d:"Penyambungan serat optik dan pengukuran redaman menggunakan Optical Light Source (OLS) dan Optical Power Meter (OPM).",img:"assets/img05.webp",tech:["Fiber Optic","OLS","OPM"]},
+  {t:"BTS Planning with Atoll",d:"Perencanaan coverage tiga site BTS di area Semarang menggunakan Atoll, lengkap dengan analisis cakupan sinyal.",img:"assets/img06.webp",tech:["Atoll","RF Planning","Cellular"]},
+  {t:"Virtual Environment with Proxmox",d:"Membangun lingkungan virtual di Proxmox VE: mengelola VM dan container Linux serta MikroTik, termasuk deploy aplikasi dengan Docker.",img:"assets/img07.webp",tech:["Proxmox VE","Docker","Linux"]}
+ ],
+ lain:[ // proyek pribadi (bisa digeser)
+  {t:"IndiBiz & Astinet Revenue Monitoring System",d:"Website internal untuk Account Manager dan admin Witel Semarang Jateng Utara dalam memantau dan mengelola data revenue pelanggan.",img:"assets/img08.webp",tech:["Web","Dashboard","Revenue"]},
+  {t:"Tenggak Village Portal — KKN UNDIP",d:"Portal resmi Desa Tenggak berisi berita, pengumuman, profil desa, dan UMKM, dibuat saat KKN UNDIP.",img:"assets/img09.webp",tech:["Web","CMS","KKN"]},
+  {t:"School Attendance System",d:"Sistem presensi siswa SMP Negeri 12 Semarang dengan verifikasi wajah dan lokasi, lengkap dengan panel admin untuk kelas, izin, dan aduan.",img:"assets/img10.webp",tech:["Web","Face Recognition","Geolocation"]},
+  {t:"Leave Request & Complaint Portal",d:"Website pengajuan surat izin, sakit, dan aduan kompen mahasiswa Polines dengan alur tanya-jawab bertahap hingga konfirmasi.",img:"assets/img11.webp",tech:["Web","Chatbot Form"]}
+ ],
+ exp:[ // pengalaman (foto bisa digeser)
+  {k:"Internship",org:"PT Telkom Indonesia",role:"R&D Business Division",w:"Feb – Jul 2026",poin:[
+    "Mengembangkan website IndiBiz & Astinet Revenue Monitoring untuk Account Manager Witel Semarang Jateng Utara.",
+    "Berdiskusi dengan pemilik Mall 23 terkait perencanaan instalasi kabel jaringan internet.",
+    "Mengikuti Ruijie Certification bersama tim Telkom Indonesia."],
+   foto:[{img:"assets/img12.webp",t:"Website demo to the team"},{img:"assets/img13.webp",t:"Discussion with Mall 23 owner about internet wiring"},{img:"assets/img14.webp",t:"Ruijie Certification"},{img:"assets/img15.webp",t:"Telkom Indonesia office"}]},
+  {k:"Organization",org:"AIESEC",role:"Future Leaders",w:"Apr – Dec 2024",poin:[
+    "Mengikuti program pengembangan kepemimpinan AIESEC Future Leaders.",
+    "Mempelajari nilai dan cara kerja organisasi melalui materi The AIESEC Way.",
+    "Berkolaborasi dalam tim lintas kampus untuk diskusi dan kegiatan bersama."],
+   foto:[{img:"assets/img16.webp",t:"The AIESEC Way session"},{img:"assets/img17.webp",t:"Team gathering"}]}
+ ],
+ edu:[{s:"Politeknik Negeri Semarang",p:"D4 Teknik Telekomunikasi",w:"2023 – sekarang"},{s:"SMK Negeri 8 Semarang",p:"Rekayasa Perangkat Lunak",w:"2021 – 2023"}],
+ skill:["Network Device Configuration (Router, Switch, AP)","Fiber Optic Splicing","UTP/STP Cabling","BTS Planning","Internet of Things","Web Security (Bug Hunting)"],
+ tools:["Cisco Packet Tracer","Atoll","OptiSystem","Kali Linux","Proxmox VE","Microsoft Office"],
+ sertif:["CCNA: Introduction to Networks","CCNA: Switching, Routing & Wireless Essentials (SRWE)","Cyber Security Fundamentals — IDF","Ruijie Cloud Networks"],
+ cvimg:"assets/img18.webp", // gambar halaman CV
+ cvpdf:"assets/CV_Naufal_Adinata.pdf", // file CV untuk diunduh
+ kontak:{email:"nadinata025@gmail.com",linkedinNama:"Naufal Adinata",linkedin:"https://www.linkedin.com/search/results/people/?keywords=Naufal%20Adinata"} // GANTI linkedin dengan URL profil, mis. https://www.linkedin.com/in/username
+};
+/* ====== RENDER KONTEN ====== */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tg=a=>a.map(x=>`<span class="tag">${esc(x)}</span>`).join("");
+const slide=a=>`<div class="sl">${a.map(p=>`<div class="it"><img src="${p.img}" alt="${esc(p.t)}" loading="lazy" decoding="async" onerror="this.style.display='none'">${p.d?`<h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${tg(p.tech)}`:`<p class="cap">${esc(p.t)}</p>`}</div>`).join("")}</div><div class="dots">${a.map(()=>"<i></i>").join("")}</div>`;
+const S=[
+ ["Home",`<img class="dp" src="${CV.foto}" decoding="async" alt="Foto ${esc(CV.nama)}"><div class="bio"><h1>${esc(CV.nama)}</h1><p class="jur">${esc(CV.jurusan)}</p><div>${tg(CV.tags)}</div><p>${esc(CV.about)}</p></div>`],
+ ["Proyek",`<h2>Proyek Pribadi</h2>${slide(CV.lain)}`],
+ ["Kampus",`<h2>Proyek Kampus</h2>${slide(CV.kampus)}`],
+ ["Experience",`<h2 style="margin-bottom:0">Experience</h2>${CV.exp.map(e=>`<div class="xp"><span class="kind">${esc(e.k)}</span><h3>${esc(e.org)}</h3><p class="role">${esc(e.role)}${e.w?` · ${esc(e.w)}`:""}</p><ul>${e.poin.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${slide(e.foto)}</div>`).join("")}`],
+ ["Profil",`<div class="phead"><h2>Curriculum Vitae</h2><a class="dl" href="${CV.cvpdf}" download="CV_Naufal_Adinata.pdf">↓ Download CV</a></div><a class="cvimg" href="${CV.cvpdf}" download="CV_Naufal_Adinata.pdf" title="Download CV"><img src="${CV.cvimg}" alt="CV ${esc(CV.nama)}" loading="lazy" decoding="async"></a>`],
+ ["Kontak",`<h2>Contact</h2><p>Terbuka untuk peluang magang, kerja, dan kolaborasi di bidang jaringan & telekomunikasi.</p><div class="ct"><a href="mailto:${esc(CV.kontak.email)}"><span>Email</span>${esc(CV.kontak.email)}</a><a target="_blank" rel="noopener" href="${esc(CV.kontak.linkedin)}"><span>LinkedIn</span>${esc(CV.kontak.linkedinNama)}</a><a href="${CV.cvpdf}" download="CV_Naufal_Adinata.pdf"><span>CV</span>Download PDF</a></div>`]
+];
+document.getElementById("brand").textContent="CV Website";
+document.getElementById("app").innerHTML=S.map((s,i)=>`<section class="sec${i===0?' home':i%2?' r':''}">${s[1]}</section>`).join("");
+const secs=[...document.querySelectorAll(".sec")],menu=document.getElementById("menu");
+menu.innerHTML=S.map((s,i)=>`<a data-i="${i}">${s[0]}</a>`).join("");
+const links=[...menu.children],N=S.length;
+const maxScroll=()=>document.body.scrollHeight-innerHeight;
+const isM=()=>matchMedia("(max-width:700px)").matches;let mi=0;
+const upM=()=>{let k=0;secs.forEach((s,j)=>{if(s.getBoundingClientRect().top<innerHeight*.55)k=j});mi=k};
+links.forEach(a=>a.onclick=()=>{const i=+a.dataset.i;isM()?secs[i].scrollIntoView({behavior:"smooth",block:"start"}):scrollTo({top:maxScroll()*(i+.5)/N,behavior:"smooth"})});
+/* slider otomatis (semua slider) */
+document.querySelectorAll(".sl").forEach(sl=>{
+ const its=[...sl.children],dots=[...sl.nextElementSibling.children];let cur=0,hold=0;
+ const idx=()=>Math.round(sl.scrollLeft/(sl.clientWidth+12));
+ const fit=()=>{sl.style.height=its[cur].offsetHeight+"px";dots.forEach((d,k)=>d.classList.toggle("on",k===cur))};
+ const go=i=>sl.scrollTo({left:i*(sl.clientWidth+12),behavior:"smooth"});
+ sl.addEventListener("scroll",()=>{const i=idx();if(i!==cur&&its[i]){cur=i;fit()}},{passive:true});
+ its.forEach(e=>e.querySelector("img").addEventListener("load",fit));addEventListener("resize",fit);fit();
+ dots.forEach((d,k)=>d.onclick=()=>{hold=Date.now()+6000;go(k)});
+ ["pointerdown","touchstart","wheel"].forEach(e=>sl.addEventListener(e,()=>hold=Date.now()+6000,{passive:true}));
+ setInterval(()=>{if(Date.now()<hold||!sl.closest(".sec").classList.contains("on"))return;go((idx()+1)%its.length)},3500);
+});
+/* ====== 3D PCB ====== */
+const cv=document.getElementById("c"),MB=matchMedia("(max-width:700px),(pointer:coarse)").matches,RM=matchMedia("(prefers-reduced-motion:reduce)").matches,R=new THREE.WebGLRenderer({canvas:cv,antialias:!MB,powerPreference:"low-power"});
+R.setPixelRatio(MB?1:Math.min(devicePixelRatio,1.5));
+const sc=new THREE.Scene();sc.background=new THREE.Color(0xc9f2ec);sc.fog=new THREE.Fog(0xc9f2ec,25,120);
+const cam=new THREE.PerspectiveCamera(60,1,.1,300);
+sc.add(new THREE.HemisphereLight(0xffffff,0x1a6b50,.9));
+const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(10,25,10);sc.add(dl);
+const M=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o));
+const add=(g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);sc.add(o);return o};
+const L=260;
+const boardMat=M(0x0f7f73);const board=add(new THREE.PlaneGeometry(120,L+160),boardMat,0,0,-L/2);board.rotation.x=-Math.PI/2;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const gold=M(0xd9a441),cy=M(0x35d6c3,{emissive:0x1a8a80});
+const paths=[];
+for(let i=0;i<(MB?40:70);i++){ // jalur tembaga
+ let x=(rnd()-.5)*90,z=20-rnd()*(L+40);const pts=[[x,z]];
+ for(let k=0;k<3;k++){const h=k%2==0;const d=(rnd()*14+4)*(rnd()<.5?-1:1);
+  const w=h?Math.abs(d):.35,dd=h?.35:Math.abs(d);
+  add(new THREE.BoxGeometry(w,.06,dd),i%6==0?cy:gold,h?x+d/2:x,.04,h?z:z+d/2);
+  if(h)x+=d;else z+=d;pts.push([x,z]);}
+ if(i%6==0)paths.push(pts);
+}
+for(let i=0;i<(MB?110:220);i++){ // komponen
+ const x=(rnd()-.5)*90,z=24-rnd()*(L+40),t=rnd();
+ if(Math.abs(x)<2.5&&t<.5)continue;
+ if(t<.3){const c=add(new THREE.CylinderGeometry(.35,.35,1.6,10),M(0xe0c58f),x,.5,z);c.rotation.z=Math.PI/2;c.rotation.y=rnd()*3}
+ else if(t<.5){add(new THREE.CylinderGeometry(.6,.6,1.6+rnd()*1.5,14),M(rnd()<.5?0x2f4ea8:0xb83a2e),x,.9,z)}
+ else if(t<.7){const w=2+rnd()*3;add(new THREE.BoxGeometry(w,.7,w),M(0x1b1f22),x,.4,z);
+  for(let s=-1;s<=1;s+=2)add(new THREE.BoxGeometry(w+.5,.12,.2),M(0xbfc4c8),x,.2,z+s*w*.25)}
+ else if(t<.85){add(new THREE.CylinderGeometry(.5,.5,.1,16),gold,x,.07,z)}
+ else{add(new THREE.BoxGeometry(.5,.3,.9),M(0xe4e4e4),x,.2,z)}
+}
+if(0)for(let i=0;i<0;i++){const z=-(i+.5)/N*L;
+ const tb=add(new THREE.BoxGeometry(9,.4,6),M(0xf1f1ea),(i%2?-1:1)*13,3.2,z-6);
+ [[-4,-2.5],[4,-2.5],[-4,2.5],[4,2.5]].forEach(p=>add(new THREE.BoxGeometry(.4,3,.4),M(0x16211d),tb.position.x+p[0],1.5,tb.position.z+p[1]));
+ add(new THREE.BoxGeometry(4,.5,2.4),M(0x1e8f5c),tb.position.x,3.65,tb.position.z);
+ add(new THREE.CylinderGeometry(.5,.5,1.2,12),M(0xc2352b),tb.position.x+3,3.9,tb.position.z+1.4);
+}
+// pulsa listrik berjalan
+const pul=[];for(let i=0;i<(MB?14:30);i++){const p=add(new THREE.SphereGeometry(.22,8,8),M(0xffffff,{emissive:0x7fffe9}),0,.4,0);p.userData={z:20-rnd()*L,x:(rnd()-.5)*50,s:3+rnd()*5};pul.push(p)}
+/* ===== STASIUN KOMPONEN ===== */
+const V=(a)=>new THREE.Vector3(...a),PI=Math.PI;
+const lab=(t,x,y,z)=>{const k=document.createElement('canvas');k.width=300;k.height=70;const c=k.getContext('2d');c.fillStyle='rgba(8,32,25,.88)';c.fillRect(0,0,300,70);c.fillStyle='#fff';c.font='bold 32px sans-serif';c.textAlign='center';c.fillText(t,150,46);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(k),fog:false}));sp.position.set(x,y,z);sp.scale.set(6,1.4,1);sc.add(sp)};
+const bx=(g,w,h,d,c,x,y,z,e)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c,e));m.position.set(x,y,z);g.add(m);return m};
+const cl=(g,r,h,c,x,y,z,rz,e)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,16),M(c,e));m.position.set(x,y,z);m.rotation.z=rz||0;g.add(m);return m};
+const jw=(g,a,b,c,h)=>{const cu=new THREE.QuadraticBezierCurve3(V(a),V([(a[0]+b[0])/2,Math.max(a[1],b[1])+(h||1.2),(a[2]+b[2])/2]),V(b));g.add(new THREE.Mesh(new THREE.TubeGeometry(cu,16,.09,6),M(c)))};
+const waves=[],wm=()=>new THREE.MeshBasicMaterial({color:0x35d6c3,transparent:true});
+const ring=(g,x,y,z,rx)=>{for(let k=0;k<3;k++){const r=new THREE.Mesh(new THREE.TorusGeometry(1,.05,8,40),wm());r.position.set(x,y,z);r.rotation.x=rx;r.userData.p=k/3;g.add(r);waves.push(r)}};
+const LB=['Breadboard + LED','ESP32 / Arduino','Osiloskop','Multimeter','Resistor & Dioda','Antena Parabola'];
+const st=[];
+function mk(i,fn){const g=new THREE.Group(),z=-((i+.5)/N)*(L-20)+6-12;g.position.set(i%2?-7:7,0,z);g.scale.setScalar(1.6);fn(g);sc.add(g);st[i]=g}
+mk(0,g=>{bx(g,7,.6,3,0xf4f1e8,0,.5,0);bx(g,6.6,.08,.2,0xd62828,0,.84,-1.1);bx(g,6.6,.08,.2,0x2255cc,0,.84,1.1);for(let i=0;i<14;i++){bx(g,.18,.05,.18,0x333333,-3+i*.46,.84,-.4);bx(g,.18,.05,.18,0x333333,-3+i*.46,.84,.4)}cl(g,.2,1.2,0xe0c58f,-1,1.1,0,PI/2);[0x8b4513,0x111111,0xd62828].forEach((c,k)=>cl(g,.22,.1,c,-1.3+k*.25,1.1,0,PI/2));cl(g,.28,.5,0xff3030,2,1.1,0,0,{emissive:0xff0000});jw(g,[-2,.9,-.4],[1.2,.9,.4],0x2c9c4a);jw(g,[-2.6,.9,.4],[2,.9,-.4],0xf2c200)});
+mk(1,g=>{bx(g,6,.25,3,0x16283a,0,.4,0);bx(g,2.2,.2,1.8,0xc9ced2,-.9,.62,0);for(let i=0;i<5;i++)bx(g,.7,.05,.1,0xd9a441,-1.3+(i%2)*.3,.75,-.7+i*.35);bx(g,1.2,.15,1.2,0x111111,1.4,.55,0);bx(g,.9,.45,.8,0xb5bcc2,-3,.6,0);for(let i=0;i<15;i++){bx(g,.14,.3,.14,0xd9a441,-2.8+i*.4,.6,1.35);bx(g,.14,.3,.14,0xd9a441,-2.8+i*.4,.6,-1.35)}bx(g,.25,.12,.25,0x3a8dff,2.4,.55,1,{emissive:0x3a8dff});jw(g,[-1,.8,1.4],[1.5,.6,3],0xd62828,1.5);jw(g,[0,.8,-1.4],[-2,.6,-3],0x111111,1.5)});
+const ok=document.createElement('canvas');ok.width=320;ok.height=220;const ox=ok.getContext('2d'),ot=new THREE.CanvasTexture(ok);
+function scope(t){ox.fillStyle='#04160f';ox.fillRect(0,0,320,220);ox.strokeStyle='#1d5a43';ox.lineWidth=1;ox.beginPath();for(let x=0;x<=320;x+=32){ox.moveTo(x,0);ox.lineTo(x,220)}for(let y=0;y<=220;y+=27.5){ox.moveTo(0,y);ox.lineTo(320,y)}ox.stroke();
+ ox.lineWidth=4;[['#ffe14a',x=>70+Math.sin(x*.05-t*5)*38],['#35e6ff',x=>160+(Math.sin(x*.07-t*4)>0?-28:28)]].forEach(([c,f])=>{ox.strokeStyle=c;ox.beginPath();for(let x=0;x<=320;x+=2)x?ox.lineTo(x,f(x)):ox.moveTo(x,f(x));ox.stroke()});ot.needsUpdate=true}
+scope(0);
+mk(2,g=>{bx(g,7.4,4.4,2,0xd8dde1,0,2.7,0);bx(g,4.8,3.5,.15,0x20272b,-1,2.8,1.02);
+ const s=new THREE.Mesh(new THREE.PlaneGeometry(4.4,3.1),new THREE.MeshBasicMaterial({map:ot,fog:false}));s.position.set(-1,2.8,1.11);g.add(s);
+ [[2.1,4,0xffe14a],[3.05,4,0x35e6ff],[2.1,3,0x333b40],[3.05,3,0x333b40]].forEach(([x,y,c])=>{cl(g,.32,.3,c,x,y,1.1).rotation.x=PI/2});
+ for(let i=0;i<3;i++)bx(g,.4,.25,.15,0x555f66,1.9+i*.65,2.1,1.05);
+ [1.9,3.1].forEach(x=>{cl(g,.25,.4,0xaab1b6,x,1.2,1.15).rotation.x=PI/2});
+ [-3,3].forEach(x=>bx(g,.7,.4,1.8,0x2b3237,x,.3,0));
+ jw(g,[1.9,1.2,1.35],[-1.5,.15,3.2],0x222222,.8);jw(g,[3.1,1.2,1.35],[3.6,.15,3.4],0x222222,.8)});
+mk(3,g=>{bx(g,3,5,1,0xf2c200,0,2.8,0);bx(g,2.4,1.2,.12,0x9ed9a0,0,4.5,.55,{emissive:0x2a6a30});const d=cl(g,.75,.2,0xd62828,0,2.7,.6);d.rotation.x=PI/2;for(let i=0;i<4;i++)bx(g,.45,.25,.12,0x222222,-.95+i*.63,1.5,.55);jw(g,[-.8,.4,.5],[-2.6,.15,3],0xd62828,1.8);jw(g,[.8,.4,.5],[2.6,.15,3],0x111111,1.8);cl(g,.1,.8,0xdddddd,-2.6,.35,3.1);cl(g,.1,.8,0xdddddd,2.6,.35,3.1)});
+mk(4,g=>{cl(g,.7,3,0xe0c58f,-2,1.4,0,PI/2);[0x8b4513,0x111111,0xd62828,0xd9a441].forEach((c,k)=>cl(g,.72,.2,c,-2.9+k*.55,1.4,0,PI/2));cl(g,.08,1.6,0xbbbbbb,-4.2,1.4,0,PI/2);cl(g,.08,1.6,0xbbbbbb,.2,1.4,0,PI/2);cl(g,.5,2,0x161616,2.4,1.4,0,PI/2);cl(g,.52,.25,0xe6e6e6,1.7,1.4,0,PI/2);cl(g,.08,1.4,0xbbbbbb,1,1.4,0,PI/2);cl(g,.08,1.4,0xbbbbbb,4,1.4,0,PI/2);cl(g,.3,.7,0x40ff80,0,1.1,2,0,{emissive:0x20c060})});
+mk(5,g=>{cl(g,.2,3,0x888888,0,1.5,0);const d=new THREE.Mesh(new THREE.SphereGeometry(2.4,24,12,0,PI*2,0,1),M(0xeeeeee,{side:THREE.DoubleSide}));d.position.y=3.6;d.rotation.x=1;g.add(d);cl(g,.08,2.2,0x444444,0,5.2,1.2).rotation.x=1;ring(g,0,5.6,2.4,-.57)});
+const cab=[[0xd62828,-.9],[0x111111,.9],[0x2255cc,0]].map(([c,o])=>{const p=[V([o,.3,24])];st.forEach(s=>p.push(V([s.position.x*.55+o,.3,s.position.z+2])));p.push(V([o,.3,-L-10]));const cu=new THREE.CatmullRomCurve3(p);sc.add(new THREE.Mesh(new THREE.TubeGeometry(cu,MB?160:300,.16,6),M(c,c==0x2255cc?{emissive:0x113a99}:{})));return cu});
+const bl=cab[2],cp=[],NC=MB?14:28;for(let i=0;i<NC;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.28,8,8),M(0xffffff,{emissive:0x7fffe9}));s.userData.t=i/NC;sc.add(s);cp.push(s)}
+/* gabungkan benda diam agar draw call sedikit */
+{sc.updateMatrixWorld(true);const skip=new Set([board,...pul,...cp]),G=new Map(),w=new THREE.Vector3();
+sc.traverse(o=>{if(!o.isMesh||!o.material.isMeshLambertMaterial||skip.has(o))return;const m=o.material,g=o.geometry.toNonIndexed().applyMatrix4(o.matrixWorld);o.getWorldPosition(w);
+ const key=[m.color.getHex(),m.emissive.getHex(),m.side,Math.floor(w.z/60)].join();if(!G.has(key))G.set(key,{m,p:[],n:[],old:[]});const e=G.get(key);
+ for(const v of g.attributes.position.array)e.p.push(v);for(const v of g.attributes.normal.array)e.n.push(v);e.old.push(o);g.dispose()});
+G.forEach(e=>{const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(e.p,3));g.setAttribute("normal",new THREE.Float32BufferAttribute(e.n,3));e.old.forEach(o=>{o.parent.remove(o);o.geometry.dispose()});sc.add(new THREE.Mesh(g,e.m))})}
+let sf=0;
+function tick(t,dt){if(++sf%3===0&&act===2)scope(t);cp.forEach(s=>{s.userData.t=(s.userData.t+dt*.03)%1;s.position.copy(bl.getPoint(s.userData.t));s.position.y=.55});waves.forEach(r=>{const s=(t*.7+r.userData.p)%1;r.scale.setScalar(.6+s*5);r.material.opacity=1-s})}
+let prog=0,tgt=0,act=-1;
+function resize(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?75:60;cam.updateProjectionMatrix()}
+addEventListener("resize",resize);resize();
+addEventListener("scroll",()=>{const m=maxScroll();tgt=m>0?Math.min(1,Math.max(0,scrollY/m)):0;document.getElementById("hint").style.opacity=tgt>.03?0:1;if(isM())upM()},{passive:true});
+const clock=new THREE.Clock();
+let last=0;
+(function loop(now){requestAnimationFrame(loop);if(document.hidden||(MB&&now-last<40))return;if(RM&&Math.abs(tgt-prog)<.0005&&now-last<500)return;last=now;const dt=Math.min(.1,clock.getDelta()),t=clock.elapsedTime;
+ prog+=(tgt-prog)*Math.min(1,dt*4);
+ const z=-prog*(L-20)+6;
+ cam.position.set(Math.sin(prog*9)*2,7+Math.sin(prog*14)*.8,z+4);
+ cam.lookAt(Math.sin(prog*9)*2,1,z-22);
+ 
+ tick(t,dt);pul.forEach(p=>{p.userData.z-=p.userData.s*dt;if(p.userData.z<-L-20)p.userData.z=22;p.position.set(p.userData.x,.4+Math.sin(t*4+p.userData.x)*.1,p.userData.z)});
+ const i=isM()?mi:Math.min(N-1,Math.floor(prog*N*.999));
+ if(i!==act){act=i;secs.forEach((s,k)=>s.classList.toggle("on",k===i));links.forEach((a,k)=>a.classList.toggle("on",k===i));menu.scrollTo({left:links[i].offsetLeft-menu.clientWidth/2,behavior:"smooth"})}
+ R.render(sc,cam)})(0);
+</script>
+</body>
+</html>
